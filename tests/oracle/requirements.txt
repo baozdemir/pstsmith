@@ -1,0 +1,5 @@
+# The libpff Python bindings the oracle reads PSTs with (ci.yml installs them with --require-hashes): the wheel of
+# CPython 3.13 on Linux x86-64, which CI uses, and the source archive.
+libpff-python==20260926 \
+    --hash=sha256:eec51db2b0fae82362d5a8c82c67acc461520a6a453df6cb456c75e673b02e78 \
+    --hash=sha256:be56440d7f214de912f9568fc94b1b7c0a10a131de21a7f4c7096ba5722b6e40

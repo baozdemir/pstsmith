@@ -3,7 +3,9 @@
 repo_url = "https://github.com/baozdemir/pstsmith"
 semver_check = true
 
-# The library and the command line share one version and one tag, vX.Y.Z. Its GitHub release is created as a draft:
+# The library and the command line share one version, one tag and one GitHub release, all named vX.Y.Z (release-plz
+# would name the release pstsmith-vX.Y.Z in a workspace); its body is the library's changelog entry, the install
+# commands and the binaries' check. The GitHub release is created as a draft:
 # release.yml attaches the archives and then publishes it (an immutable release takes no assets once published).
 [[package]]
 name = "pstsmith"
@@ -12,6 +14,30 @@ version_group = "pstsmith"
 git_tag_name = "v{{ version }}"
 git_release_enable = true
 git_release_draft = true
+git_release_name = "v{{ version }}"
+git_release_body = """
+{{ changelog }}
+
+## Install
+
+```sh
+cargo install pstsmith-cli          # or: cargo binstall pstsmith-cli
+npm install pstsmith
+brew install baozdemir/tap/pstsmith
+```
+
+## Binaries
+
+The archives below are built for seven targets: Linux x86-64 and arm64 (glibc and static musl), macOS arm64 and x86-64, and Windows x86-64. `SHA256SUMS` lists their hashes, and each file carries a build provenance attestation:
+
+```sh
+gh attestation verify <file> --repo baozdemir/pstsmith
+```
+
+## More
+
+- Every change: [CHANGELOG.md](https://github.com/baozdemir/pstsmith/blob/v{{ version }}/CHANGELOG.md) and the command line's [CHANGELOG.md](https://github.com/baozdemir/pstsmith/blob/v{{ version }}/crates/pstsmith-cli/CHANGELOG.md)
+"""
 
 [[package]]
 name = "pstsmith-cli"
