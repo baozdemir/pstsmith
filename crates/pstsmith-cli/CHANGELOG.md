@@ -6,6 +6,8 @@ All notable changes to the pstsmith command line are recorded here, in the forma
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
 ### Security
 
 - Built with serde_json 1.0.157 instead of 1.0.154 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659): a

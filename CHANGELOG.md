@@ -6,6 +6,12 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+Released with the command line 0.1.1, which shares its version; the library itself is unchanged. The command line's
+build takes serde_json 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659); a project using the library
+resolves serde_json in its own lock file.
+
 ## [0.1.0] - 2026-11-06
 
 ### Added
