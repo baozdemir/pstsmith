@@ -6,6 +6,11 @@ All notable changes to the pstsmith command line are recorded here, in the forma
 
 ## [Unreleased]
 
+### Security
+
+- Built with serde_json 1.0.157 instead of 1.0.154 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659): a
+  crafted `--manifest` file could overflow the stack while its property values were parsed.
+
 ## [0.1.0] - 2026-11-06
 
 ### Added
