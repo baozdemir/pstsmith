@@ -1,5 +1,6 @@
-# Every push to main and every pull request: tests and fixture byte identity on Linux, macOS and Windows, the minimum
-# supported Rust version, lints, documentation, dependency checks, the libpff oracle and the npm package.
+# Every push to main, every pull request and every Tuesday: tests and fixture byte identity on Linux, macOS and Windows,
+# the minimum supported Rust version, lints, documentation, dependency checks, the libpff oracle and the npm package.
+# The weekly run catches what changes without a commit: a yanked crate, a new advisory, a new stable Rust.
 name: CI
 
 on:
@@ -7,6 +8,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * 2"
 
 permissions:
   contents: read
