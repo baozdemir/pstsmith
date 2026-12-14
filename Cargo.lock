@@ -705,7 +705,7 @@ dependencies = [
 
 [[package]]
 name = "pstsmith"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "byteorder",
@@ -734,7 +734,7 @@ dependencies = [
 
 [[package]]
 name = "pstsmith-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libc",
  "pstsmith",

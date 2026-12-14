@@ -1,7 +1,7 @@
 [package]
 name = "pstsmith"
 description = "Read, create and append PST files in pure Rust, without Outlook"
-version = "0.1.0"
+version = "0.1.1"
 
 authors.workspace = true
 edition.workspace = true
