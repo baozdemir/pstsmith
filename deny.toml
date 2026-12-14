@@ -5,11 +5,6 @@ all-features = true
 [advisories]
 version = 2
 yanked = "deny"
-ignore = [
-    # paste is unmaintained and has no successor release; it reaches only the examples' terminal UI (ratatui, a
-    # dev-dependency of the pstsmith crate) and is in no published crate's dependencies.
-    { id = "RUSTSEC-2024-0436", reason = "dev-dependency of the examples only (ratatui); not in any published crate" },
-]
 
 [licenses]
 version = 2
@@ -20,6 +15,8 @@ allow = [
     "BSD-3-Clause",
     "Unicode-3.0",
     "Unlicense",
+    # foldhash, the default hasher of hashbrown, which ratatui (examples only) turns on.
+    "Zlib",
 ]
 
 [bans]
