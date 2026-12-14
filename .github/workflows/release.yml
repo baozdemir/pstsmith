@@ -159,12 +159,13 @@ jobs:
         with:
           node-version: "24"
           registry-url: https://registry.npmjs.org
-      # Trusted publishing needs npm 11.5.1 or later (docs.npmjs.com/trusted-publishers).
+      # Trusted publishing needs npm 11.5.1 or later (docs.npmjs.com/trusted-publishers); Node.js 24 brings it (11.19.1
+      # at 0.1.1). Fail here rather than install an unpinned npm.
       - name: npm 11.5.1 or later
         run: |
           current=$(npm --version)
-          if [ "$(printf '%s\n' 11.5.1 "$current" | sort -V | head -n 1)" != 11.5.1 ]; then npm install -g npm@11.5.1; fi
-          npm --version
+          echo "npm $current"
+          [ "$(printf '%s\n' 11.5.1 "$current" | sort -V | head -n 1)" = 11.5.1 ] || { echo "npm $current is older than 11.5.1"; exit 1; }
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: archives
@@ -195,9 +196,10 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           version="${TAG#v}"
-          node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));p.version=process.argv[1];for(const k of Object.keys(p.optionalDependencies))p.optionalDependencies[k]=process.argv[1];fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")' "$version"
-          npm install --no-audit --no-fund --ignore-scripts
+          # The compiler and the types from the lock file; the platform packages are not needed to build.
+          npm ci --no-audit --no-fund --ignore-scripts --omit=optional
           npm run build
+          node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));p.version=process.argv[1];for(const k of Object.keys(p.optionalDependencies))p.optionalDependencies[k]=process.argv[1];fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")' "$version"
           npm publish --provenance --access public
 
   homebrew:
