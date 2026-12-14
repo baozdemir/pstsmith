@@ -1,7 +1,7 @@
 [package]
 name = "pstsmith-cli"
 description = "Convert mail to PST files: the pstsmith command line"
-version = "0.1.1"
+version = "0.1.2"
 authors.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -19,7 +19,7 @@ path = "src/main.rs"
 doc = false
 
 [dependencies]
-pstsmith = { path = "../pstsmith", version = "0.1.1" }
+pstsmith = { path = "../pstsmith", version = "0.1.2" }
 signal-hook = { version = "0.4.6", default-features = false }
 
 [target.'cfg(unix)'.dependencies]
