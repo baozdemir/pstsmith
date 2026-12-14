@@ -6,6 +6,15 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- `NamedPropertyMapProperties::stream_string` returned only the first name: after `StringEntry::read` had consumed a
+  name it skipped the name's length again, rounded up to 4, and landed inside the following entries. It now skips only
+  the padding to the next 4-byte boundary (MS-PST 2.4.7.4). The writer does not call it; output bytes are unchanged.
+- An afByValue attachment without PidTagAttachDataBinary, or an afStorage one without PidTagAttachDataObject, failed with
+  the afEmbeddedMessage errors; they now fail with `AttachmentFileBinaryDataNotFound`, `InvalidAttachmentFileBinaryData`,
+  `AttachmentStorageObjectDataNotFound` and `InvalidStorageObjectData`, which existed but were not used.
+
 ## [0.1.1] - 2026-12-14
 
 Released with the command line 0.1.1, which shares its version; the library itself is unchanged. The command line's

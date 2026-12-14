@@ -264,6 +264,10 @@ v20250520. What classic Outlook for Windows or SCANPST does is an observation of
 - A variable-size or multi-valued value with HNID 0 is read as the empty value of its type, in a property context and a
   table cell (upstream: PtypNull, or `InvalidHeapIndex(0)`).
 - `HeapFillLevel::pack_fill_levels` packed the first block into the high nibble; it now matches `unpack_fill_levels`.
+- `NamedPropertyMapProperties::stream_string` skipped each name's length a second time and returned only the first
+  name; it now skips only the padding to the next 4-byte boundary (MS-PST 2.4.7.4).
+- Reading an afByValue or afStorage attachment without its data reported the afEmbeddedMessage errors; it now reports
+  its own method's.
 
 ## The template file
 
