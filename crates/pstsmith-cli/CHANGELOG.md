@@ -6,6 +6,12 @@ All notable changes to the pstsmith command line are recorded here, in the forma
 
 ## [Unreleased]
 
+## [0.1.2](https://github.com/baozdemir/pstsmith/compare/pstsmith-cli-v0.1.1...pstsmith-cli-v0.1.2) - 2026-12-14
+
+### Other
+
+- update Cargo.lock dependencies
+
 ## [0.1.1] - 2026-12-14
 
 ### Security

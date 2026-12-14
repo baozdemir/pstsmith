@@ -6,6 +6,12 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.1.2](https://github.com/baozdemir/pstsmith/compare/v0.1.1...v0.1.2) - 2026-12-14
+
+### Other
+
+- Read every name in stream_string, and give attachment methods their own errors
+
 ### Fixed
 
 - `NamedPropertyMapProperties::stream_string` returned only the first name: after `StringEntry::read` had consumed a
