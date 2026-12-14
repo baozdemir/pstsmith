@@ -6,11 +6,7 @@ All notable changes to the pstsmith command line are recorded here, in the forma
 
 ## [Unreleased]
 
-## [0.1.1](https://github.com/baozdemir/pstsmith/compare/pstsmith-cli-v0.1.0...pstsmith-cli-v0.1.1) - 2026-12-14
-
-### Other
-
-- Run CI every week, and note the serde_json fix in the CLI changelog
+## [0.1.1] - 2026-12-14
 
 ### Security
 
